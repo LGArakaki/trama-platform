@@ -1,16 +1,15 @@
-# TRAMA Platform (`v0.1.2`)
+# TRAMA Platform (`v0.1.3`)
 
 **TRAMA — Soluções inteligentes para pequenos negócios.**
 
 > Transformamos necessidades reais em soluções executáveis, combinando inteligência artificial, automação e capacidade humana.
 
-## Objetivo da versão 0.1.2
+## Objetivo da versão 0.1.3
 
-Atualização corretiva e de qualidade sobre a versão `0.1.1`, mantendo integralmente a identidade visual e a proposta institucional:
-- Isolamento seguro de cache no Service Worker com prefixo exclusivo `trama-platform-`, `event.waitUntil()` e cache apenas de respostas HTTP válidas (`200 OK`).
-- Melhoria progressiva nas animações `.reveal` (conteúdo 100% visível mesmo sem JavaScript ou em caso de falha).
-- Ícones PWA completos (`icon.svg`, `icon-192.png` e `icon-512.png`) declarados no `manifest.json`.
-- Clareza reforçada no formulário de contato de que a validação local não realiza envio nem armazenamento.
+Revisão técnica de robustez sobre a versão `0.1.2`, mantendo integralmente a identidade visual, a estrutura das páginas e a proposta institucional:
+- Consultas de cache no `sw.js` restritas diretamente ao `CACHE_NAME` exclusivo do TRAMA (sem `caches.match()` global) e `self.skipWaiting()` aguardado dentro de `event.waitUntil()`.
+- Ícones PNG (`192×192` e `512×512`) ajustados com preenchimento contínuo e margem interna compatível com a área segura de ícones *maskable*.
+- Contraste de foco visível (`:focus-visible`) adaptado para fundos claros e escuros, além de foco automático no primeiro campo inválido do formulário de contato.
 
 ## Tecnologias utilizadas
 
@@ -28,11 +27,11 @@ Todos os arquivos estão diretamente na raiz para facilitar a administração pe
 - `como-funciona.html` — Fluxo conceitual em 8 etapas da entrada à entrega verificável.
 - `sobre.html` — Origem da ideia, propósito e distinção clara entre o que existe, o que está em estudo e o planejamento futuro.
 - `contato.html` — Formulário estruturado com validação local explícita (envio desativado).
-- `style.css` — Identidade visual, contraste, responsividade e animações progressivas.
+- `style.css` — Identidade visual, contraste, acessibilidade de foco, responsividade e animações progressivas.
 - `app.js` — Menu mobile acessível, destaque de rota ativa, animações seguras e validação de formulário.
 - `manifest.json` — Manifesto da PWA com ícones SVG e PNG.
-- `icon.svg`, `icon-192.png`, `icon-512.png` — Identidade visual de ícones para navegador e PWA.
-- `sw.js` — Service Worker (`trama-platform-v0.1.2`) com *Network-First* para HTML e *Cache-First* para ativos estáticos.
+- `icon.svg`, `icon-192.png`, `icon-512.png` — Identidade visual de ícones para navegador e PWA (*maskable*).
+- `sw.js` — Service Worker (`trama-platform-v0.1.3`) isolado ao cache do projeto.
 - `README.md` — Documentação principal do projeto.
 - `ROADMAP.md` — Planejamento evolutivo por fases.
 
@@ -50,7 +49,7 @@ Depois, acesse `http://localhost:8000` no navegador.
 2. Acesse **Settings → Pages**.
 3. Em **Source**, selecione **Deploy from a branch**, escolha `main` e `/ (root)` e salve.
 
-## Limitações conhecidas (`v0.1.2`)
+## Limitações conhecidas (`v0.1.3`)
 
 - Não há login, autenticação, banco de dados ou painel administrativo.
 - Não há integração com APIs de inteligência artificial nem processamento automatizado ativo.

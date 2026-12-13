@@ -1,6 +1,6 @@
 # ROADMAP — TRAMA Platform
 
-> **Aviso:** As fases abaixo representam o planejamento evolutivo do projeto e não funcionalidades já disponíveis na versão atual (`0.1.2`).
+> **Aviso:** As fases abaixo representam o planejamento evolutivo do projeto e não funcionalidades já disponíveis na versão atual (`0.1.3`).
 
 ## Fase 1: Identidade, apresentação e publicação
 - Definição da identidade visual, tipografia, paleta e ícones PWA (`icon.svg`, `icon-192.png`, `icon-512.png`).

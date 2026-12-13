@@ -1,12 +1,12 @@
 /**
- * TRAMA PLATFORM — Service Worker (v0.1.2)
+ * TRAMA PLATFORM — Service Worker (v0.1.3)
  * Estratégia:
- * - Prefixo exclusivo (trama-platform-) para não afetar outros projetos na mesma origem.
- * - Navegação HTML: Network-First com fallback para cache offline.
+ * - Prefixo exclusivo (trama-platform-) e consultas restritas ao CACHE_NAME atual.
+ * - Navegação HTML: Network-First com fallback para cache offline do TRAMA.
  * - Ativos estáticos: Cache-First com armazenamento apenas de respostas HTTP válidas.
  */
 const CACHE_PREFIX = 'trama-platform-';
-const CACHE_NAME = CACHE_PREFIX + 'v0.1.2';
+const CACHE_NAME = CACHE_PREFIX + 'v0.1.3';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -32,29 +32,42 @@ function isCacheableResponse(response) {
   );
 }
 
+function matchInTramaCache(request) {
+  return caches.open(CACHE_NAME).then(function (cache) {
+    return cache.match(request);
+  });
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches
+      .open(CACHE_NAME)
+      .then(function (cache) {
+        return cache.addAll(ASSETS_TO_CACHE);
+      })
+      .then(function () {
+        return self.skipWaiting();
+      })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(
-    caches.keys().then(function (cacheNames) {
-      return Promise.all(
-        cacheNames.map(function (cacheName) {
-          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-          return null;
-        })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
+    caches
+      .keys()
+      .then(function (cacheNames) {
+        return Promise.all(
+          cacheNames.map(function (cacheName) {
+            if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
+              return caches.delete(cacheName);
+            }
+            return null;
+          })
+        );
+      })
+      .then(function () {
+        return self.clients.claim();
+      })
   );
 });
 
@@ -83,8 +96,8 @@ self.addEventListener('fetch', function (event) {
           return networkResponse;
         })
         .catch(function () {
-          return caches.match(event.request).then(function (cached) {
-            return cached || caches.match('./index.html');
+          return matchInTramaCache(event.request).then(function (cached) {
+            return cached || matchInTramaCache('./index.html');
           });
         })
     );
@@ -92,7 +105,7 @@ self.addEventListener('fetch', function (event) {
   }
 
   event.respondWith(
-    caches.match(event.request).then(function (cachedResponse) {
+    matchInTramaCache(event.request).then(function (cachedResponse) {
       if (cachedResponse) {
         return cachedResponse;
       }

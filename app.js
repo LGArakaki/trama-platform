@@ -1,5 +1,5 @@
 /**
- * TRAMA PLATFORM — v0.1.2
+ * TRAMA PLATFORM — v0.1.3
  * Script principal (Vanilla JS, sem dependências externas)
  */
 (function () {
@@ -170,12 +170,16 @@
         feedbackBox.classList.add('form-feedback-error');
         feedbackBox.textContent =
           'Corrija os campos destacados. Nenhum dado foi enviado ou armazenado.';
+        var firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
         return;
       }
 
       feedbackBox.classList.add('form-feedback-notice');
       feedbackBox.textContent =
-        'Campos validados localmente com sucesso. Nenhuma mensagem foi enviada, recebida ou armazenada, pois esta versão (0.1.2) não possui integração com servidor.';
+        'Campos validados localmente com sucesso. Nenhuma mensagem foi enviada, recebida ou armazenada, pois esta versão (0.1.3) não possui integração com servidor.';
     });
   }
 })();
