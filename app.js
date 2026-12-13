@@ -1,5 +1,5 @@
 /**
- * TRAMA PLATFORM — v0.1.0
+ * TRAMA PLATFORM — v0.1.1
  * Script principal (Vanilla JS, sem dependências externas)
  */
 (function () {
@@ -9,7 +9,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {
-        // Falha silenciosa caso o ambiente não suporte SW (ex.: abertura via file://)
+        // Silencioso quando aberto via file://
       });
     });
   }
@@ -70,7 +70,7 @@
     }
   });
 
-  /* 4. Animação Discreta de Entrada (com respeito a prefers-reduced-motion) */
+  /* 4. Animação Discreta de Entrada (respeita prefers-reduced-motion) */
   var revealElements = document.querySelectorAll('.reveal');
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -89,7 +89,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
 
       revealElements.forEach(function (el) {
@@ -162,14 +162,13 @@
 
       if (hasError) {
         feedbackBox.classList.add('form-feedback-error');
-        feedbackBox.textContent =
-          'Verifique os campos destacados antes de continuar.';
+        feedbackBox.textContent = 'Verifique os campos destacados antes de continuar.';
         return;
       }
 
       feedbackBox.classList.add('form-feedback-notice');
       feedbackBox.textContent =
-        'Validação local concluída. Atenção: este formulário ainda não possui integração com servidor ou serviço de envio na versão 0.1.0, portanto nenhuma mensagem foi enviada ou armazenada.';
+        'Validação local concluída. Atenção: este formulário ainda não possui integração com servidor ou serviço de envio na versão 0.1.1, portanto nenhuma mensagem foi enviada ou armazenada.';
     });
   }
 })();

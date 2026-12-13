@@ -1,7 +1,7 @@
 {
   "name": "TRAMA — Soluções Inteligentes para Pequenos Negócios",
   "short_name": "TRAMA",
-  "description": "Plataforma em desenvolvimento que combina inteligência artificial, automação e capacidade humana para transformar necessidades reais em soluções executáveis.",
+  "description": "Projeto em desenvolvimento que combina inteligência artificial, automação e capacidade humana para estruturar soluções executáveis.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,5 +9,12 @@
   "background_color": "#0B1220",
   "theme_color": "#0B1220",
   "lang": "pt-BR",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
