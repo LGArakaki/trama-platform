@@ -1,9 +1,9 @@
 # ROADMAP — TRAMA Platform
 
-> **Aviso:** As fases abaixo representam o planejamento evolutivo do projeto e não funcionalidades já disponíveis na versão atual (`0.1.1`).
+> **Aviso:** As fases abaixo representam o planejamento evolutivo do projeto e não funcionalidades já disponíveis na versão atual (`0.1.2`).
 
 ## Fase 1: Identidade, apresentação e publicação
-- Definição da identidade visual, tipografia, paleta e logotipo em SVG (`icon.svg`).
+- Definição da identidade visual, tipografia, paleta e ícones PWA (`icon.svg`, `icon-192.png`, `icon-512.png`).
 - Implementação e refinamento do site estático responsivo (`HTML5`, `CSS3`, `JS` puro) na raiz do repositório.
 - Configuração inicial de PWA (`manifest.json` e `sw.js`) e publicação no GitHub Pages.
 

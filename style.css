@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRAMA PLATFORM — v0.1.1
+   TRAMA PLATFORM — v0.1.2
    Folha de estilos principal (Mobile-First, Acessível, GitHub Pages Ready)
    ========================================================================== */
 
@@ -951,16 +951,21 @@ p {
   color: var(--color-slate);
 }
 
-/* Animação Discreta de Entrada */
+/* Animação Discreta de Entrada (Melhoria Progressiva: visível sem JS) */
 .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 420ms ease, transform 420ms ease;
+  opacity: 1;
+  transform: none;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal-enabled .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .js-reveal-enabled .reveal {
+    transition: opacity 420ms ease, transform 420ms ease;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

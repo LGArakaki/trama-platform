@@ -1,5 +1,5 @@
 /**
- * TRAMA PLATFORM — v0.1.1
+ * TRAMA PLATFORM — v0.1.2
  * Script principal (Vanilla JS, sem dependências externas)
  */
 (function () {
@@ -70,16 +70,20 @@
     }
   });
 
-  /* 4. Animação Discreta de Entrada (respeita prefers-reduced-motion) */
-  var revealElements = document.querySelectorAll('.reveal');
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 4. Animação Discreta de Entrada (Melhoria Progressiva + Segurança contra falha) */
+  try {
+    var revealElements = document.querySelectorAll('.reveal');
+    var prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (revealElements.length > 0) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealElements.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-    } else {
+    if (
+      revealElements.length > 0 &&
+      !prefersReducedMotion &&
+      'IntersectionObserver' in window
+    ) {
+      document.documentElement.classList.add('js-reveal-enabled');
+
       var observer = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {
@@ -89,16 +93,18 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
 
       revealElements.forEach(function (el) {
         observer.observe(el);
       });
     }
+  } catch (err) {
+    document.documentElement.classList.remove('js-reveal-enabled');
   }
 
-  /* 5. Validação do Formulário de Contato (sem simular envio) */
+  /* 5. Validação Local do Formulário de Contato (sem envio ou armazenamento) */
   var contactForm = document.getElementById('contato-form');
   if (contactForm) {
     var feedbackBox = document.getElementById('form-feedback');
@@ -129,28 +135,28 @@
       var hasError = false;
 
       if (nome.length < 2) {
-        setError('nome', 'Informe seu nome completo (mínimo 2 caracteres).');
+        setError('nome', 'Informe seu nome (mínimo 2 caracteres).');
         hasError = true;
       } else {
         setError('nome', '');
       }
 
       if (empresa.length < 2) {
-        setError('empresa', 'Informe o nome do negócio ou empresa.');
+        setError('empresa', 'Informe o nome da empresa ou negócio (mínimo 2 caracteres).');
         hasError = true;
       } else {
         setError('empresa', '');
       }
 
       if (!isValidEmail(email)) {
-        setError('email', 'Informe um endereço de e-mail válido.');
+        setError('email', 'Informe um e-mail válido (exemplo: nome@empresa.com).');
         hasError = true;
       } else {
         setError('email', '');
       }
 
       if (necessidade.length < 15) {
-        setError('necessidade', 'Descreva a necessidade com pelo menos 15 caracteres.');
+        setError('necessidade', 'Descreva sua necessidade com pelo menos 15 caracteres.');
         hasError = true;
       } else {
         setError('necessidade', '');
@@ -162,13 +168,14 @@
 
       if (hasError) {
         feedbackBox.classList.add('form-feedback-error');
-        feedbackBox.textContent = 'Verifique os campos destacados antes de continuar.';
+        feedbackBox.textContent =
+          'Corrija os campos destacados. Nenhum dado foi enviado ou armazenado.';
         return;
       }
 
       feedbackBox.classList.add('form-feedback-notice');
       feedbackBox.textContent =
-        'Validação local concluída. Atenção: este formulário ainda não possui integração com servidor ou serviço de envio na versão 0.1.1, portanto nenhuma mensagem foi enviada ou armazenada.';
+        'Campos validados localmente com sucesso. Nenhuma mensagem foi enviada, recebida ou armazenada, pois esta versão (0.1.2) não possui integração com servidor.';
     });
   }
 })();

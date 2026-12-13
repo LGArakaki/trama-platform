@@ -1,10 +1,12 @@
 /**
- * TRAMA PLATFORM — Service Worker (v0.1.1)
+ * TRAMA PLATFORM — Service Worker (v0.1.2)
  * Estratégia:
- * - Navegação HTML: Network-First com fallback para cache (garante conteúdo atualizado).
- * - Ativos estáticos (CSS, JS, SVG, Manifest): Cache-First com fallback para rede.
+ * - Prefixo exclusivo (trama-platform-) para não afetar outros projetos na mesma origem.
+ * - Navegação HTML: Network-First com fallback para cache offline.
+ * - Ativos estáticos: Cache-First com armazenamento apenas de respostas HTTP válidas.
  */
-const CACHE_NAME = 'trama-platform-v0.1.1';
+const CACHE_PREFIX = 'trama-platform-';
+const CACHE_NAME = CACHE_PREFIX + 'v0.1.2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -16,8 +18,19 @@ const ASSETS_TO_CACHE = [
   './style.css',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png'
 ];
+
+function isCacheableResponse(response) {
+  return (
+    response &&
+    response.ok &&
+    response.status === 200 &&
+    (response.type === 'basic' || response.type === 'default')
+  );
+}
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -33,15 +46,16 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (cacheNames) {
       return Promise.all(
         cacheNames.map(function (cacheName) {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
           return null;
         })
       );
+    }).then(function () {
+      return self.clients.claim();
     })
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', function (event) {
@@ -58,10 +72,14 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(
       fetch(event.request)
         .then(function (networkResponse) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(event.request, responseClone);
-          });
+          if (isCacheableResponse(networkResponse)) {
+            const responseClone = networkResponse.clone();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(function (cache) {
+                return cache.put(event.request, responseClone);
+              })
+            );
+          }
           return networkResponse;
         })
         .catch(function () {
@@ -79,10 +97,14 @@ self.addEventListener('fetch', function (event) {
         return cachedResponse;
       }
       return fetch(event.request).then(function (networkResponse) {
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then(function (cache) {
-          cache.put(event.request, responseClone);
-        });
+        if (isCacheableResponse(networkResponse)) {
+          const responseClone = networkResponse.clone();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(function (cache) {
+              return cache.put(event.request, responseClone);
+            })
+          );
+        }
         return networkResponse;
       });
     })
